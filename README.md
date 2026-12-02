@@ -13,7 +13,8 @@
   <a href="https://kenjutsu-xenon231techs-projects.vercel.app/">Live Website</a> ·
   <a href="https://opensea.io/collection/kenjutsu">OpenSea</a> ·
   <a href="https://x.com/Kenjutsu7777">X (@Kenjutsu7777)</a> ·
-  <a href="https://t.me/kenjutsuoffical">Telegram</a>
+  <a href="https://t.me/kenjutsuoffical">Telegram</a> ·
+  <a href="https://kenjutsu-xenon231techs-projects.vercel.app/assets/kenjutsu-whitepaper.pdf">Whitepaper (PDF)</a>
 </p>
 
 <p align="center">
@@ -51,6 +52,7 @@ This repository holds the source of the official website, live at
 - **Wallpapers** — free 1080×1920 phone wallpapers from the collection art.
 - **$KNJ Token** — 10,000,000,000 supply, allocation, and holder claim details.
 - **How to Mint** — four steps to mint on OpenSea when the mint opens.
+- **Whitepaper** — the full 7-page whitepaper, readable on the site or as a [PDF](https://kenjutsu-xenon231techs-projects.vercel.app/assets/kenjutsu-whitepaper.pdf).
 - **Roadmap** — eight stops, from the forge to the DAO.
 - **Two languages** — English and 日本語, switchable from the nav.
 - **Responsive** — built to look right on phone and desktop.
@@ -87,14 +89,15 @@ Kenjutsu/
 ├── index.html          # the whole website — markup, styles, and scripts
 ├── assets/
 │   ├── logo-knj.png    # KNJ crest logo (og:image, README)
-│   └── master-male.webp# creator portrait (Behind the Blade section)
+│   ├── master-male.webp# creator portrait (Behind the Blade section)
+│   └── kenjutsu-whitepaper.pdf # the 7-page whitepaper (PDF)
 ├── deploy-vercel.py    # deploys this site to Vercel via the REST API
 ├── LICENSE
 └── README.md
 ```
 
 The site is a single static page with no build step. Gallery, rarest, and
-checker artwork is embedded in `index.html` as data URIs; only the two files
+checker artwork is embedded in `index.html` as data URIs; only the files
 in `assets/` are loaded as separate requests.
 
 ## Run Locally
