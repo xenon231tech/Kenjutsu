@@ -1,7 +1,7 @@
 # Kenjutsu
 
 <p align="center">
-  <img src="https://kenjutsu-xenon231techs-projects.vercel.app/assets/logo-knj.png" alt="Kenjutsu KNJ logo" width="160" />
+  <img src="https://kenjutsu-official.netlify.app/assets/logo-knj.png" alt="Kenjutsu KNJ logo" width="160" />
 </p>
 
 <p align="center">
@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://kenjutsu-xenon231techs-projects.vercel.app/">Live Website</a> ·
+  <a href="https://kenjutsu-official.netlify.app/">Live Website</a> ·
   <a href="https://opensea.io/collection/kenjutsu">OpenSea</a> ·
   <a href="https://x.com/Kenjutsu7777">X (@Kenjutsu7777)</a> ·
   <a href="https://t.me/kenjutsuoffical">Telegram</a> ·
-  <a href="https://kenjutsu-xenon231techs-projects.vercel.app/assets/kenjutsu-whitepaper.pdf">Whitepaper (PDF)</a>
+  <a href="https://kenjutsu-official.netlify.app/assets/kenjutsu-whitepaper.pdf">Whitepaper (PDF)</a>
 </p>
 
 <p align="center">
@@ -36,23 +36,26 @@ the blade.
 - **3,888 male / 3,889 female** retainers, drawn as chest-up busts in the
   classic PFP style.
 - **Four ranks:** Shoden (3,889) · Chuden (2,722) · Okuden (933) · Kaiden (233).
-- **Mint:** 0.00001 ETH each, on Base. Mint date to be announced.
+- **Mint:** 0.00001 ETH each, on Base. Mint opened 3 December 2026 and is live now.
 
 ## The Website
 
 This repository holds the source of the official website, live at
-**https://kenjutsu-xenon231techs-projects.vercel.app/**.
+**https://kenjutsu-official.netlify.app/**.
 
 ### Features
 
-- **Gallery** — browse retainers with rank filters and full trait sheets.
+- **Gallery** — browse all 7,777 retainers with rank filters and full trait sheets.
 - **The Ten Rarest** — the rarest Kaiden, ranked by rarity score.
 - **Rarity Checker** — enter a retainer number (1–7,777) to see its rank,
   score, and traits.
-- **Wallpapers** — free 1080×1920 phone wallpapers from the collection art.
+- **Retainer Finder** — answer three questions and get a matched retainer.
+- **My Retainers** — enter a wallet address to see the retainers it holds.
+- **Activity** — recent mints and top holders, live from the chain.
+- **Live mint counter** — minted count and progress, read on-chain.
 - **$KNJ Token** — 10,000,000,000 supply, allocation, and holder claim details.
-- **How to Mint** — four steps to mint on OpenSea when the mint opens.
-- **Whitepaper** — the full 7-page whitepaper, readable on the site or as a [PDF](https://kenjutsu-xenon231techs-projects.vercel.app/assets/kenjutsu-whitepaper.pdf).
+- **How to Mint** — four steps to mint on OpenSea.
+- **Whitepaper** — the full 7-page whitepaper, readable on the site or as a [PDF](https://kenjutsu-official.netlify.app/assets/kenjutsu-whitepaper.pdf).
 - **Roadmap** — eight stops, from the forge to the DAO.
 - **Two languages** — English and 日本語, switchable from the nav.
 - **Responsive** — built to look right on phone and desktop.
@@ -86,19 +89,22 @@ $KNJ launches on Base in Phase 03 of the roadmap, after the mint.
 
 ```text
 Kenjutsu/
-├── index.html          # the whole website — markup, styles, and scripts
+├── index.html          # the official website — markup, styles, and scripts
+├── gallery.html        # the full gallery — all 7,777 retainers, searchable
+├── gallery-data.json   # ranks, scores, and traits for all 7,777 retainers
 ├── assets/
 │   ├── logo-knj.png    # KNJ crest logo (og:image, README)
+│   ├── logo.svg        # KNJ text logo (SVG)
 │   ├── master-male.webp# creator portrait (Behind the Blade section)
 │   └── kenjutsu-whitepaper.pdf # the 7-page whitepaper (PDF)
-├── deploy-vercel.py    # deploys this site to Vercel via the REST API
+├── deploy-vercel.py    # old Vercel deploy script (no longer used for the live site)
 ├── LICENSE
 └── README.md
 ```
 
-The site is a single static page with no build step. Gallery, rarest, and
-checker artwork is embedded in `index.html` as data URIs; only the files
-in `assets/` are loaded as separate requests.
+The site is static files with no build step. `gallery-data.json` feeds the
+rarity checker, the finder, and the gallery; only the files in `assets/` are
+loaded as separate requests.
 
 ## Run Locally
 
@@ -110,15 +116,14 @@ python3 -m http.server 8000
 
 ## Deploy
 
-`deploy-vercel.py` uploads the site to the existing Vercel project `kenjutsu`
-via the Vercel REST API (file upload + deployment creation). It reads the
-Vercel token from the environment the same way the other project deploy
-scripts do. The production URL is
-`https://kenjutsu-xenon231techs-projects.vercel.app/`.
+The live site runs on Netlify at `https://kenjutsu-official.netlify.app/`.
+Deploy it by uploading a zip of this directory (with `index.html` at the
+root) to the `kenjutsu-official` Netlify site. `deploy-vercel.py` is the old
+Vercel deploy script and is no longer used for the live site.
 
 ## Links
 
-- Website: https://kenjutsu-xenon231techs-projects.vercel.app/
+- Website: https://kenjutsu-official.netlify.app/
 - Collection: https://opensea.io/collection/kenjutsu
 - X: https://x.com/Kenjutsu7777
 - Telegram: https://t.me/kenjutsuoffical

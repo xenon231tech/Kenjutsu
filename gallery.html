@@ -1,0 +1,1389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Kenjutsu — browse all 7,777 samurai retainers on Base. Filter by rank and gender, search by number, open any retainer's full trait sheet." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Kenjutsu" />
+<meta property="og:title" content="Kenjutsu — Full Gallery | All 7,777 Retainers" />
+<meta property="og:description" content="All 7,777 Kenjutsu samurai retainers on Base — filter by rank and gender, search by number, and open any retainer's full trait sheet." />
+<meta property="og:url" content="/" />
+<meta property="og:image" content="/assets/logo-knj.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:alt" content="Kenjutsu KNJ crest logo" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@Kenjutsu7777" />
+<meta name="twitter:title" content="Kenjutsu — Full Gallery | All 7,777 Retainers" />
+<meta name="twitter:description" content="All 7,777 Kenjutsu samurai retainers on Base — filter by rank and gender, search by number, and open any retainer's full trait sheet." />
+<meta name="twitter:image" content="/assets/logo-knj.png" />
+<meta name="twitter:image:alt" content="Kenjutsu KNJ crest logo" />
+<link rel="icon" type="image/png" sizes="512x512" href="/assets/logo-knj.png" />
+<link rel="apple-touch-icon" href="/assets/logo-knj.png" />
+<title>Kenjutsu — Full Gallery | All 7,777 Retainers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#050506;
+    --bg-2:#0a0a0c;
+    --surface:rgba(255,255,255,.04);
+    --ink:#ffffff;
+    --ink-2:#9ca3af;
+    --line:rgba(255,255,255,.10);
+    --gold:#c9a44a;
+    --gold-bright:#e8c77a;
+    --gold-soft:rgba(201,164,74,.16);
+    --vermillion:#c9a44a;
+    --vermillion-bright:#e8c77a;
+    --chip:rgba(255,255,255,.06);
+    --shadow:0 30px 70px rgba(0,0,0,.55);
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Zen Kaku Gothic New",system-ui,sans-serif;
+    font-size:16px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+    -webkit-tap-highlight-color:transparent;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--vermillion);outline-offset:2px;border-radius:6px}
+  button,[role="button"],summary{min-height:2.25rem}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+  /* ---------- nav ---------- */
+  nav.site{
+    position:sticky;top:0;z-index:40;
+    background:color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:18px;padding-block:10px}
+  .wordmark{
+    font-family:"Shippori Mincho",serif;font-weight:800;letter-spacing:.14em;
+    font-size:1.05rem;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap;
+  }
+  .wordmark .kanji{
+    color:var(--gold-bright);background:transparent;
+    font-size:.8rem;letter-spacing:.04em;padding:4px 7px;line-height:1;
+    border:1px solid rgba(216,178,100,.45);border-radius:6px;
+  }
+  .nav-links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+  .nav-links a{
+    text-decoration:none;font-size:.86rem;font-weight:700;letter-spacing:.04em;
+    padding:10px;border-radius:6px;color:var(--ink-2);
+    display:inline-flex;align-items:center;min-height:2.75rem;
+  }
+  .nav-links a:hover{color:var(--ink);background:var(--chip)}
+  .nav-cta{
+    background:var(--ink);color:var(--bg)!important;
+    text-decoration:none;font-size:.86rem;font-weight:700;letter-spacing:.04em;
+    padding:10px 14px;border-radius:8px;margin-left:8px;white-space:nowrap;
+    display:inline-flex;align-items:center;min-height:2.75rem;
+  }
+  .nav-cta:hover{background:var(--vermillion);color:#fff!important}
+  .lang-switch{
+    display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;
+    background:var(--surface);flex:0 0 auto;margin-left:10px;
+  }
+  .lang-switch button{
+    font:inherit;font-weight:900;font-size:.78rem;letter-spacing:.03em;cursor:pointer;
+    border:0;background:transparent;color:var(--ink-2);padding:7px 12px;min-height:2.75rem;
+  }
+  .lang-switch button[aria-pressed="true"]{background:var(--vermillion);color:#fff}
+  .nav-toggle{
+    display:none;align-items:center;justify-content:center;flex:0 0 auto;
+    width:2.75rem;height:2.75rem;padding:0;border:1px solid var(--line);border-radius:8px;
+    background:var(--surface);color:var(--ink);cursor:pointer;
+  }
+  .nav-toggle:hover{background:var(--chip)}
+  .nav-toggle svg{width:20px;height:20px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 0;text-align:center}
+  .hero .seal{
+    width:clamp(96px,15vw,128px);height:auto;aspect-ratio:1;margin:0 auto 22px;
+    display:block;border-radius:16px;box-shadow:0 14px 34px rgba(26,23,18,.22);
+  }
+  .hero h1{
+    font-family:"Shippori Mincho",serif;font-weight:800;
+    font-size:clamp(3rem,11vw,6.2rem);line-height:1.02;letter-spacing:.1em;margin:0;
+  }
+  .hero .kanji-big{
+    font-family:"Shippori Mincho",serif;color:var(--vermillion);
+    font-size:clamp(1.1rem,3.4vw,1.6rem);letter-spacing:.9em;text-indent:.9em;margin:10px 0 0;font-weight:700;
+  }
+  .hero .tagline{
+    max-width:620px;margin:20px auto 0;color:var(--ink-2);font-size:1.06rem;
+  }
+  .hero .tagline strong{color:var(--ink)}
+  .hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+    font-weight:900;letter-spacing:.03em;font-size:.95rem;
+    padding:12px 22px;border-radius:8px;min-height:3rem;border:1px solid var(--ink);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn.primary{background:var(--vermillion);border-color:var(--vermillion);color:#fff}
+  .btn.primary:hover{background:var(--vermillion-bright)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn.ghost:hover{background:var(--chip)}
+  .hero-art{
+    margin:40px auto 0;border-radius:14px;overflow:hidden;
+    border:1px solid var(--line);box-shadow:var(--shadow);
+  }
+  .hero-art img{width:100%;height:auto}
+
+  /* ---------- stats ---------- */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    margin:34px 0 0;
+  }
+  .stat{background:var(--surface);padding:18px 14px;text-align:center}
+  .stat .num{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.7rem;line-height:1.1}
+  .stat .lbl{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin-top:4px;font-weight:700}
+  /* ---------- sections ---------- */
+  section.block{padding:72px 0 0;scroll-margin-top:72px}
+  .sec-head{max-width:680px}
+  .sec-head h2{
+    font-family:"Shippori Mincho",serif;font-weight:800;
+    font-size:clamp(1.9rem,5.4vw,2.7rem);line-height:1.15;margin:0 0 10px;letter-spacing:.02em;
+  }
+  .sec-head h2 .jp{color:var(--vermillion);font-size:.62em;letter-spacing:.3em;margin-left:10px;white-space:nowrap}
+  .sec-head p{margin:0;color:var(--ink-2)}
+
+  /* ---------- gallery ---------- */
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 20px}
+  .filters button{
+    font:inherit;font-weight:700;font-size:.88rem;cursor:pointer;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink-2);
+    padding:9px 16px;border-radius:99px;min-height:2.5rem;
+  }
+  .filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    text-align:left;padding:0;font:inherit;color:inherit;cursor:pointer;width:100%;
+    transition:transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .card .ph{display:block;aspect-ratio:1/1;background:#0b0b0d}
+  .card .ph img{width:100%;height:100%;object-fit:contain;display:block}
+  .card .body{padding:14px 16px 16px}
+  .card .name{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.08rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .rank-badge{
+    font-family:"Zen Kaku Gothic New",sans-serif;font-size:.68rem;font-weight:900;letter-spacing:.1em;
+    padding:3px 8px;border-radius:4px;text-transform:uppercase;white-space:nowrap;
+  }
+  .rank-Kaiden{background:var(--vermillion);color:#fff}
+  .rank-Okuden{background:var(--gold);color:#191407}
+  .rank-Chuden{background:var(--gold-soft);color:var(--ink);border:1px solid var(--gold)}
+  .rank-Shoden{background:var(--chip);color:var(--ink-2);border:1px solid var(--line)}
+  .card .score{font-size:.82rem;color:var(--ink-2);margin-top:2px}
+  .card .score b{color:var(--ink)}
+  .card .traits{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+  .trait-chip{font-size:.74rem;font-weight:700;background:var(--chip);border-radius:5px;padding:4px 8px;color:var(--ink-2)}
+  .gallery-note{margin-top:16px;color:var(--ink-2);font-size:.9rem}
+
+  /* ---------- rarest ---------- */
+  .rare-list{margin-top:28px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .rare-row{
+    display:flex;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;
+    background:none;border:0;border-bottom:1px solid var(--line);padding:12px 18px;cursor:pointer;min-height:2.25rem;
+  }
+  .rare-row:last-child{border-bottom:0}
+  .rare-row:hover{background:var(--chip)}
+  .rare-pos{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.45rem;min-width:2ch;text-align:center;color:var(--ink-2);flex:0 0 auto}
+  .rare-row.top .rare-pos{color:var(--vermillion)}
+  .rare-row img{width:64px;height:64px;border-radius:8px;object-fit:cover;flex:0 0 auto;border:1px solid var(--line)}
+  .rare-main{flex:1 1 auto;min-width:0}
+  .rare-name{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.05rem;display:block}
+  .rare-line{font-size:.82rem;color:var(--ink-2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rare-score{text-align:right;flex:0 0 auto}
+  .rare-score .s{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.35rem;line-height:1.1;display:block}
+  .rare-score .l{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);font-weight:700;display:block}
+
+  /* ---------- wallpapers ---------- */
+  .wall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+  .wall-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .wall-card img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+  .wall-card .body{padding:12px 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .wall-card .wname{font-family:"Shippori Mincho",serif;font-weight:800;display:block;line-height:1.3}
+  .wall-card .wsub{font-size:.78rem;color:var(--ink-2);display:block}
+  .wall-dl{
+    text-decoration:none;font-weight:900;font-size:.84rem;white-space:nowrap;
+    border:1px solid var(--ink);border-radius:8px;padding:9px 14px;color:var(--ink);
+    display:inline-flex;align-items:center;min-height:2.5rem;flex:0 0 auto;
+  }
+  .wall-dl:hover{background:var(--vermillion);border-color:var(--vermillion);color:#fff}
+
+  /* ---------- token ---------- */
+  .stats.three{grid-template-columns:repeat(3,1fr)}
+  .alloc{display:flex;height:26px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin-top:26px}
+  .alloc i{display:block;height:100%}
+  .alloc-rows{margin-top:18px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+  .alloc-row{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+  .alloc-row:last-child{border-bottom:0}
+  .alloc-dot{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+  .alloc-name{font-weight:900;display:block;line-height:1.35}
+  .alloc-desc{color:var(--ink-2);font-size:.88rem;display:block}
+  .alloc-amt{margin-left:auto;text-align:right;flex:0 0 auto}
+  .alloc-pct{font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.25rem;line-height:1.1;display:block}
+  .alloc-tok{font-size:.8rem;color:var(--ink-2);display:block}
+  /* allocation ramp: gold family */
+  .alloc{background:rgba(255,255,255,.06)}
+  .seg-holders{background:var(--gold-bright)}
+  .seg-staking{background:#b8924a}
+  .seg-liquidity{background:#8d6f33}
+  .seg-team{background:#5f4b22}
+  .seg-treasury{background:rgba(255,255,255,.28)}
+  .seg-staking{background:var(--gold)}
+  .seg-liquidity{background:var(--ink-2)}
+  .seg-team{background:color-mix(in srgb, var(--gold) 42%, var(--bg))}
+  .seg-treasury{background:var(--line)}
+
+  /* ---------- token (tidied) ---------- */
+  .claim-band{
+    margin-top:16px;background:var(--ink);color:var(--bg);border-radius:12px;
+    padding:22px 26px;display:flex;align-items:center;gap:14px 28px;justify-content:space-between;flex-wrap:wrap;
+  }
+  .claim-band .claim-lbl{font-size:.76rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#e05236}
+  .claim-band p{margin:4px 0 0;opacity:.85;max-width:520px;font-size:.95rem}
+  .claim-num{font-family:"Shippori Mincho",serif;font-weight:800;font-size:clamp(1.9rem,5.2vw,2.7rem);line-height:1.05;white-space:nowrap}
+  .claim-num span{font-size:.42em;font-weight:700;letter-spacing:.08em;opacity:.75}
+  .alloc-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .alloc-head h3{font-family:"Shippori Mincho",serif;margin:0;font-size:1.25rem}
+  .alloc{height:34px;margin-top:12px}
+  .alloc-row{transition:background .15s ease}
+  .alloc-row:hover{background:var(--chip)}
+
+  /* ---------- whitepaper ---------- */
+  .wp-card{
+    margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:26px 28px;display:flex;gap:18px 28px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+  }
+  .wp-card h3{font-family:"Shippori Mincho",serif;margin:0;font-size:1.5rem;line-height:1.25}
+  .wp-card .wp-sub{margin:4px 0 0;color:var(--ink-2);font-size:.92rem}
+  .wp-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .wp-meta span{font-size:.78rem;font-weight:700;background:var(--chip);border-radius:5px;padding:4px 9px;color:var(--ink-2)}
+  .wp-actions{display:flex;gap:10px;flex-wrap:wrap;flex:0 0 auto}
+  .wp-actions .btn{cursor:pointer;font:inherit}
+  #wpDetails{scroll-margin-top:72px}
+  .wp-doc{margin-top:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:6px 28px 22px}
+  .wp-doc summary{cursor:pointer;font-weight:900;padding:14px 0 4px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .wp-doc summary::-webkit-details-marker{display:none}
+  .wp-doc summary::after{content:"+";color:var(--vermillion);font-size:1.3rem;font-weight:900}
+  .wp-doc[open ] summary::after{content:"–"}
+  .wp-doc h3{font-family:"Shippori Mincho",serif;font-size:1.28rem;margin:24px 0 6px}
+  .wp-doc p{margin:0 0 10px;color:var(--ink-2);max-width:740px}
+  .wp-doc p strong{color:var(--ink)}
+  .wp-doc ul{margin:0 0 12px;padding-left:20px;color:var(--ink-2)}
+  .wp-doc li{margin:3px 0}
+  .wp-doc li strong{color:var(--ink)}
+  @media (max-width:640px){
+    .wp-card{padding:20px}
+    .wp-actions{flex-direction:column;align-items:stretch;width:100%}
+    .wp-actions .btn{justify-content:center;min-height:3.25rem}
+    .wp-doc{padding:4px 18px 18px}
+  }
+
+  /* ---------- how to mint ---------- */
+  .mint-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .mint-step{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 20px 22px}
+  .mint-step .no{
+    font-family:"Shippori Mincho",serif;font-weight:800;font-size:1.9rem;line-height:1;
+    color:var(--vermillion);display:block;
+  }
+  .mint-step h3{font-family:"Shippori Mincho",serif;margin:10px 0 6px;font-size:1.12rem;line-height:1.3}
+  .mint-step p{margin:0;color:var(--ink-2);font-size:.9rem}
+  .mint-tba{
+    margin-top:16px;border:1px dashed var(--gold);border-radius:12px;
+    background:var(--gold-soft);padding:16px 20px;color:var(--ink);font-size:.95rem;
+  }
+  @media (prefers-color-scheme: dark){ .mint-tba{color:var(--ink)} }
+  .mint-tba strong{color:var(--vermillion)}
+  @media (max-width:900px){ .mint-steps{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:640px){
+    .mint-steps{grid-template-columns:1fr}
+    .claim-band{padding:18px 20px}
+  }
+
+  /* ---------- rarity checker ---------- */
+  .checker{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px}
+  .checker label{font-weight:900;font-size:.86rem;letter-spacing:.04em;display:block;margin-bottom:8px}
+  .checker-form{display:flex;gap:10px;flex-wrap:wrap}
+  .checker-form input{
+    flex:1 1 220px;font:inherit;font-weight:700;padding:12px 14px;min-height:3rem;
+    border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);
+  }
+  .checker-form input:focus{outline:2px solid var(--vermillion);outline-offset:1px;border-color:var(--vermillion)}
+  .checker-form .btn{cursor:pointer;font:inherit}
+  .checker-result{margin-top:6px}
+  .checker-hint{color:var(--ink-2);font-size:.92rem;margin:14px 0 0}
+  .checker-msg{
+    margin:18px 0 0;border:1px dashed var(--gold);border-radius:10px;background:var(--gold-soft);
+    padding:14px 16px;font-size:.95rem;color:var(--ink);
+  }
+  .checker-msg.err{border-color:var(--vermillion);background:var(--chip)}
+  .checker-card{
+    margin-top:20px;display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:start;
+    border-top:1px solid var(--line);padding-top:20px;
+  }
+  .checker-card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+  .checker-card h3{font-family:"Shippori Mincho",serif;margin:0;font-size:1.4rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .checker-card .score{color:var(--ink-2);margin:4px 0 12px;font-size:.9rem}
+  .checker-card .score b{color:var(--ink)}
+  .checker-card table{width:100%;border-collapse:collapse;font-size:.9rem}
+  .checker-card td{padding:5px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .checker-card td:first-child{color:var(--ink-2);font-weight:700;width:42%}
+  .checker-card tr:last-child td{border-bottom:0}
+  @media (max-width:640px){
+    .checker{padding:18px 16px}
+    .checker-form{flex-direction:column}
+    .checker-form .btn{justify-content:center}
+    .checker-card{grid-template-columns:1fr}
+    .checker-card img{max-height:260px}
+  }
+
+  @media (max-width:900px){
+    .wall-grid{grid-template-columns:repeat(2,1fr)}
+    .stats.three .num{font-size:1.2rem}
+  }
+  @media (max-width:640px){
+    .rare-row{gap:10px;padding:10px 12px}
+    .rare-row img{width:52px;height:52px}
+    .rare-pos{font-size:1.1rem}
+    .rare-name{font-size:.95rem}
+    .rare-score .s{font-size:1.1rem}
+    .wall-grid{gap:10px}
+    .wall-card .body{padding:10px 12px 12px;flex-direction:column;align-items:stretch}
+    .wall-dl{justify-content:center}
+    .stats.three{grid-template-columns:1fr}
+    .alloc-row{padding:12px 14px;gap:10px}
+    .alloc-pct{font-size:1.05rem}
+  }
+
+  /* ---------- ranks ---------- */
+  .ranks{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+  .rank-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .rank-card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .rank-card .body{padding:16px 18px 18px}
+  .rank-card h3{font-family:"Shippori Mincho",serif;margin:0;font-size:1.3rem;letter-spacing:.03em}
+  .rank-card h3 .jp{color:var(--vermillion);font-size:.85rem;letter-spacing:.24em;margin-left:6px}
+  .rank-card .supply{font-weight:900;margin-top:4px}
+  .rank-card .supply span{color:var(--ink-2);font-weight:500;font-size:.86rem}
+  .rank-card p{margin:8px 0 0;color:var(--ink-2);font-size:.9rem}
+
+  /* ---------- traits ---------- */
+  .trait-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;align-items:start}
+  .trait-group{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+  .trait-group h3{margin:0 0 4px;font-size:1rem;letter-spacing:.02em;display:flex;justify-content:space-between;align-items:baseline}
+  .trait-group h3 .n{color:var(--vermillion);font-weight:900;font-size:.85rem}
+  .trait-group .opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .trait-group .opts span{font-size:.8rem;background:var(--chip);border-radius:5px;padding:4px 9px;color:var(--ink-2);font-weight:500}
+
+  /* ---------- masters ---------- */
+  .masters{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+  .master{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .master img{width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+  .master .body{padding:16px 20px 18px}
+  .master h3{font-family:"Shippori Mincho",serif;margin:0;font-size:1.3rem}
+  .master p{margin:6px 0 0;color:var(--ink-2);font-size:.93rem}
+
+  /* ---------- creator ---------- */
+  .creator{
+    margin-top:28px;max-width:860px;background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:26px 28px;display:flex;gap:22px;align-items:flex-start;
+  }
+  .creator-photo{
+    flex:0 0 auto;width:112px;height:112px;border-radius:12px;object-fit:cover;
+    border:1px solid var(--line);background:var(--chip);
+  }
+  .creator-body h3{font-family:"Shippori Mincho",serif;margin:0;font-size:1.5rem;letter-spacing:.02em}
+  .creator-role{font-weight:900;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--vermillion);margin-top:2px}
+  .creator-body p{margin:8px 0 0;color:var(--ink-2);max-width:560px}
+  .creator-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .creator-links a{
+    text-decoration:none;font-weight:700;font-size:.86rem;color:var(--ink);
+    border:1px solid var(--line);border-radius:6px;padding:8px 14px;
+    display:inline-flex;align-items:center;min-height:2.25rem;
+  }
+  .creator-links a:hover{background:var(--chip)}
+
+  /* ---------- roadmap ---------- */
+  .road{margin-top:30px;border-left:2px solid var(--line);padding-left:0}
+  .step{position:relative;padding:0 0 30px 34px}
+  .step:last-child{padding-bottom:4px}
+  .step::before{
+    content:"";position:absolute;left:-9px;top:6px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:2px solid var(--line);
+  }
+  .step.done::before{background:var(--gold);border-color:var(--gold)}
+  .step.now::before{background:var(--vermillion);border-color:var(--vermillion);box-shadow:0 0 0 5px color-mix(in srgb, var(--vermillion) 22%, transparent)}
+  .step .phase{font-size:.76rem;font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+  .step.now .phase{color:var(--vermillion)}
+  .step h3{font-family:"Shippori Mincho",serif;margin:2px 0 4px;font-size:1.45rem}
+  .step p{margin:0;color:var(--ink-2);max-width:640px}
+  .step .status{
+    display:inline-block;margin-top:8px;font-size:.76rem;font-weight:900;letter-spacing:.08em;
+    padding:4px 10px;border-radius:99px;background:var(--chip);color:var(--ink-2);text-transform:uppercase;
+  }
+  .step.now .status{background:var(--vermillion);color:#fff}
+  .step.done .status{background:var(--gold-soft);color:var(--gold)}
+
+  /* ---------- mint / faq ---------- */
+  .mint-band{
+    margin-top:30px;background:var(--ink);color:var(--bg);border-radius:12px;
+    padding:34px 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;
+  }
+  .mint-band h3{font-family:"Shippori Mincho",serif;font-size:1.8rem;margin:0 0 8px;line-height:1.2}
+  .mint-band p{margin:0;opacity:.82;max-width:480px}
+  .mint-band .btn{border-color:var(--bg)}
+  .mint-band .btn.primary{border-color:var(--vermillion)}
+  .mint-actions{display:flex;flex-direction:column;gap:10px}
+  .mint-actions .btn{justify-content:center}
+  .mint-band .btn.ghost{color:var(--bg)}
+  .mint-band .btn.ghost:hover{background:rgba(255,255,255,.12)}
+  details.faq{
+    border:1px solid var(--line);border-radius:10px;background:var(--surface);
+    padding:4px 20px;margin-top:12px;
+  }
+  details.faq summary{cursor:pointer;font-weight:900;padding:12px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  details.faq summary::-webkit-details-marker{display:none}
+  details.faq summary::after{content:"+";color:var(--vermillion);font-size:1.3rem;font-weight:900}
+  details.faq[open ] summary::after{content:"–"}
+  details.faq p{margin:0 0 16px;color:var(--ink-2)}
+
+  footer.site{margin-top:80px;border-top:1px solid var(--line);background:var(--bg-2)}
+  .foot-in{padding:30px 0 38px;display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .foot-in .links{display:flex;gap:6px;flex-wrap:wrap}
+  .foot-in .links a{padding:8px 10px;text-decoration:none;font-weight:700;font-size:.9rem;color:var(--ink-2);border-radius:6px;display:inline-flex;align-items:center;min-height:2.25rem}
+  .foot-in .links a:hover{color:var(--ink);background:var(--chip)}
+  .foot-in small{color:var(--ink-2)}
+
+  /* ---------- modal ---------- */
+  dialog#detail{
+    border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--ink);
+    padding:0;max-width:680px;width:calc(100% - 32px);box-shadow:var(--shadow);
+    max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;
+  }
+  dialog#detail::backdrop{background:rgba(10,9,7,.6);backdrop-filter:blur(3px)}
+  .modal-in{display:grid;grid-template-columns:280px 1fr;gap:0}
+  .modal-in img{width:100%;height:100%;object-fit:contain;aspect-ratio:1;background:#0b0b0d}
+  .modal-body{padding:22px 24px}
+  .modal-body h3{font-family:"Shippori Mincho",serif;margin:0;font-size:1.5rem;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .modal-body .score{color:var(--ink-2);margin:4px 0 14px;font-size:.9rem}
+  .modal-body table{width:100%;border-collapse:collapse;font-size:.9rem}
+  .modal-body td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .modal-body td:first-child{color:var(--ink-2);font-weight:700;width:42%}
+  .modal-close{
+    margin-top:18px;font:inherit;font-weight:900;cursor:pointer;
+    background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:11px 20px;min-height:2.75rem;width:100%;
+  }
+
+  @media (max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .ranks{grid-template-columns:repeat(2,1fr)}
+    .trait-groups{grid-template-columns:repeat(2,1fr)}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .mint-band{grid-template-columns:1fr}
+    .modal-in{grid-template-columns:1fr}
+    .modal-in img{height:auto;aspect-ratio:1;max-height:320px;width:100%;object-fit:contain}
+    .hero{padding-top:44px}
+    section.block{padding-top:60px}
+
+    /* Nav: one compact row, section links move into a menu panel */
+    .nav-in{gap:10px;flex-wrap:nowrap}
+    .lang-switch{margin-left:auto}
+    .nav-toggle{display:inline-flex}
+    .nav-links{
+      display:none;position:absolute;left:0;right:0;top:100%;z-index:41;
+      flex-direction:column;gap:2px;margin:0;padding:8px 20px 12px;
+      background:var(--bg);
+      border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+    }
+    nav.site.nav-open .nav-links{display:flex}
+    nav.site.nav-open .nav-toggle{background:var(--chip);border-color:var(--ink-2)}
+    .nav-links a{justify-content:flex-start;padding:10px 12px;font-size:.95rem}
+  }
+
+  /* ---------- phones ---------- */
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+
+    /* Nav: one compact row — brand, language, OpenSea, menu */
+    .nav-in{gap:8px;padding-block:10px}
+    .wordmark{font-size:.98rem}
+    .lang-switch{margin-left:auto}
+    .lang-switch button{padding:6px 9px;font-size:.74rem}
+    .nav-cta{margin-left:0;padding:10px;font-size:.78rem}
+    .nav-links{padding:8px 16px 12px}
+
+
+    /* Hero: tighter type, full-width tap targets */
+    .hero{padding-top:34px}
+    .hero .seal{width:84px;height:84px;margin-bottom:14px}
+    .hero h1{font-size:clamp(2.5rem,13.5vw,3.4rem);letter-spacing:.06em}
+    .hero .kanji-big{letter-spacing:.6em;text-indent:.6em}
+    .hero .tagline{font-size:1rem}
+    .hero-ctas{flex-direction:column;align-items:stretch;gap:10px;margin-top:22px}
+    .hero-ctas .btn{justify-content:center;min-height:3.25rem}
+    .hero-art{margin-top:28px;border-radius:10px}
+
+    /* Stats: 2×2 with numbers that fit */
+    .stat{padding:14px 8px}
+    .stat .num{font-size:1.3rem}
+    .stat .lbl{font-size:.68rem;letter-spacing:.08em}
+
+    /* Section heads: Japanese label gets its own line */
+    .sec-head h2{font-size:1.75rem}
+    .sec-head h2 .jp{display:block;margin:4px 0 0;font-size:.55em;letter-spacing:.24em}
+
+    /* Filters: every pill visible, wrapping evenly — no sideways swipe */
+    .filters{flex-wrap:wrap;margin:20px 0 16px;gap:8px}
+    .filters button{flex:1 1 30%;white-space:nowrap;min-height:2.75rem;padding:9px 10px;text-align:center}
+
+    /* Cards: name and rank badge stack instead of colliding */
+    .grid{gap:10px}
+    .card .body{padding:10px 12px 12px}
+    .card .name{font-size:.92rem;flex-wrap:wrap;row-gap:5px}
+    .card .score{font-size:.78rem}
+    .card .traits{gap:4px;margin-top:8px}
+    .trait-chip{font-size:.68rem;padding:3px 6px}
+    .rank-card .body,.master .body{padding:14px 16px 16px}
+
+    /* Masters + traits: one clean column instead of two squeezed ones */
+    .masters{grid-template-columns:1fr}
+    .trait-groups{grid-template-columns:1fr}
+
+    /* Creator: tighter card, smaller photo */
+    .creator{padding:20px;gap:16px}
+    .creator-photo{width:84px;height:84px;border-radius:10px}
+
+    /* Roadmap + mint */
+    .step{padding-left:26px;padding-bottom:26px}
+    .step h3{font-size:1.28rem}
+    .mint-band{padding:26px 20px;gap:20px}
+    .mint-band h3{font-size:1.5rem}
+    .mint-actions .btn{min-height:3.25rem}
+
+    /* FAQ + footer */
+    details.faq{padding:4px 16px}
+    details.faq summary{padding:14px 0}
+    .foot-in{flex-direction:column;align-items:flex-start;gap:14px;padding:26px 0 32px}
+
+    /* Modal: image becomes a banner, sheet scrolls inside the dialog */
+    .modal-in img{height:auto;max-height:240px}
+    .modal-body{padding:18px 18px 20px}
+    .modal-body h3{font-size:1.3rem}
+    .modal-close{min-height:3.25rem}
+  }
+  @media (max-width:430px){
+    .nav-cta{display:none}
+    .wordmark{font-size:.9rem}
+    .lang-switch button{padding:6px 8px}
+  }
+  @media (max-width:380px){
+    .grid{grid-template-columns:1fr}
+    .ranks{grid-template-columns:1fr}
+    .stat .num{font-size:1.15rem}
+  }
+  /* ---------- wide desktop ---------- */
+  @media (min-width:1200px){
+    .hero{padding-top:72px}
+    .hero-art{margin-top:48px}
+    section.block{padding-top:88px}
+    .grid{gap:20px}
+    .ranks,.trait-groups{gap:20px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .card,.btn{transition:none}
+  }
+
+  /* ---------- reference layer: black + gold tech landing ---------- */
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Inter","Zen Kaku Gothic New",system-ui,sans-serif;
+    font-size:16px;line-height:1.55;letter-spacing:-.011em;
+  }
+  body::before{
+    content:"";position:fixed;left:-10%;right:-10%;top:-28%;height:105vh;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(52% 50% at 80% 18%, rgba(216,178,100,.22), transparent 70%),
+      radial-gradient(40% 40% at 10% 2%, rgba(201,164,74,.10), transparent 74%),
+      radial-gradient(40% 40% at 60% 62%, rgba(201,164,74,.06), transparent 76%);
+  }
+  body > *{position:relative;z-index:1}
+
+  h1,h2,h3,h4{font-family:"Inter","Zen Kaku Gothic New",sans-serif;font-weight:500;letter-spacing:-.03em;color:var(--ink)}
+  h1{font-size:clamp(2.7rem,5.8vw,4.6rem);line-height:1.02;letter-spacing:-.045em}
+  .sec-head{max-width:760px;margin:0 auto;text-align:center}
+  .sec-head h2{font-family:"Inter",sans-serif;font-size:clamp(1.9rem,3.4vw,2.5rem);line-height:1.1;letter-spacing:-.035em;margin-bottom:16px}
+  .sec-head p{color:var(--ink-2);font-size:1.04rem;letter-spacing:-.01em}
+  .jp,.sec-head h2 .jp,.rank-card h3 .jp{
+    display:inline;background:none;padding:0;margin-left:12px;border-radius:0;
+    color:rgba(255,255,255,.38);font-family:"Inter",sans-serif;font-size:.4em;letter-spacing:.18em;vertical-align:.2em;
+  }
+  .wp-card h3,.rank-card h3,.mint-step h3,.creator h3,.master h3,.trait-group h3,.modal-body h3,.card .name,.wp-doc h3{font-family:"Inter",sans-serif;letter-spacing:-.02em}
+
+  .wrap{max-width:1280px;padding:0 40px}
+  section.block{padding-top:clamp(76px,8.5vw,128px)}
+
+  /* nav */
+  nav.site{background:rgba(5,5,6,.72);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.07)}
+  .nav-in{gap:16px;padding-block:13px}
+  .wordmark{font-family:"Inter",sans-serif;font-weight:600;font-size:1rem;letter-spacing:-.01em;color:#fff;text-transform:none}
+  .nav-links a{font-size:.94rem;font-weight:400;letter-spacing:-.01em;color:rgba(255,255,255,.7);text-transform:none}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{background:#fff;color:#0a0a0c!important;border-radius:12px;font-weight:500;font-size:.9rem;letter-spacing:-.01em;padding:11px 18px}
+  .nav-toggle{border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);color:#fff}
+  .lang-switch{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:12px}
+  .lang-switch button{color:rgba(255,255,255,.68);font-weight:500;font-size:.82rem;min-height:2.4rem;letter-spacing:0}
+  .lang-switch button[aria-pressed="true"]{background:#fff;color:#0a0a0c}
+
+  /* buttons */
+  .btn,.wall-dl{font-family:"Inter",sans-serif;font-weight:500;letter-spacing:-.01em;border-radius:12px;box-shadow:none}
+  .btn{font-size:.98rem;padding:13px 22px;min-height:3.15rem;border-width:1px}
+  .btn.primary{background:#fff;color:#0a0a0c;border-color:#fff}
+  .btn.primary:hover{background:#f1f1f1}
+  .btn.ghost{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12);color:#fff}
+  .btn.ghost:hover{background:rgba(255,255,255,.11)}
+  .wall-dl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#fff;font-size:.82rem;padding:9px 14px}
+
+  /* hero: copy left, artwork right, KPI row under the copy */
+  .hero{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);column-gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(56px,7vw,104px);text-align:left}
+  .hero .seal{display:none}
+  .hero .kanji-big{
+    grid-column:1;grid-row:1;justify-self:start;display:inline-flex;align-items:center;gap:8px;margin:0 0 24px;
+    font-size:.78rem;font-weight:500;letter-spacing:.08em;color:#e7e2d6;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 14px;
+  }
+  .hero .kanji-big::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold-bright);box-shadow:0 0 10px var(--gold-bright)}
+  .hero h1{grid-column:1;grid-row:2;margin:0 0 22px}
+  .hero .tagline{grid-column:1;grid-row:3;margin:0 0 30px;max-width:33em;color:var(--ink-2);font-size:1.06rem;line-height:1.55}
+  .hero .hero-ctas{grid-column:1;grid-row:4;margin:0 0 44px;display:flex;flex-wrap:wrap;gap:12px}
+  .hero .stats{grid-column:1;grid-row:5;margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:22px}
+  .hero .hero-art{grid-column:2;grid-row:1 / span 5;align-self:center;margin:0}
+  .hero .hero-art img{width:100%;height:clamp(300px,40vw,540px);object-fit:cover;object-position:center 32%;border-radius:20px;border:1px solid rgba(255,255,255,.09);box-shadow:0 50px 140px rgba(216,178,100,.10)}
+
+  /* KPI strip */
+  .stats{background:transparent;border:0;border-top:1px solid rgba(255,255,255,.13);border-radius:0;gap:0;padding-top:26px;margin-top:34px}
+  .stat{background:transparent;text-align:left;padding:0 20px 0 0;border-left:0}
+  .stat .num{font-family:"Inter",sans-serif;font-size:clamp(1.6rem,2.3vw,2.4rem);font-weight:500;letter-spacing:-.045em;line-height:1.05;color:#fff}
+  .stat .lbl{color:var(--ink-2);font-size:.9rem;letter-spacing:-.01em;margin-top:6px;text-transform:none}
+
+  /* glass surfaces */
+  .card,.wall-card,.rank-card,.master,.rare-list,.wp-card,.wp-doc,.mint-step,.checker,.trait-group,.creator,.alloc-rows{
+    border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.075);box-shadow:none
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 26px 60px rgba(0,0,0,.5)}
+  .rank-card img,.card img,.master img,.wall-card img{background:#0b0b0d}
+  .rank-card img{height:auto}
+  .mint-band{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:20px;color:#fff;padding:38px 34px}
+  .mint-band p{color:var(--ink-2)}
+  .claim-band{background:linear-gradient(120deg,rgba(216,178,100,.14),rgba(216,178,100,.03));border:1px solid rgba(216,178,100,.26);color:#fff}
+
+  /* chips, badges, filters, inputs */
+  .trait-chip,.wp-meta span,.trait-group .opts span,.rank-badge,.step .status,.filters button{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.8);
+    border-radius:999px;font-weight:500;letter-spacing:0
+  }
+  .filters button[aria-pressed="true"]{background:#fff;color:#0a0a0c;border-color:#fff}
+  .rank-badge{color:#fff}
+  .rank-badge.rank-Kaiden{background:rgba(216,178,100,.18);border-color:rgba(216,178,100,.4);color:#e8c77a}
+  .step.now .status{background:var(--gold-bright);color:#141008;border-color:var(--gold-bright)}
+  .checker input{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:12px}
+  .checker input::placeholder{color:rgba(255,255,255,.4)}
+
+  /* tables, modal, footer */
+  dialog#detail{background:#0b0b0d;border:1px solid rgba(255,255,255,.1);border-radius:20px;color:#fff}
+  .modal-body td{border-bottom:1px solid rgba(255,255,255,.08)}
+  .modal-body td:first-child{color:var(--ink-2)}
+  .modal-close{background:#fff;color:#0a0a0c;border-radius:12px}
+  footer{border-top:1px solid rgba(255,255,255,.08);margin-top:clamp(64px,8vw,104px)}
+  .foot-in .links a{color:rgba(255,255,255,.75)}
+  footer small,.foot-in small,.gallery-note{color:var(--ink-2)}
+  .alloc{border-radius:10px;border:1px solid rgba(255,255,255,.1)}
+  .alloc-row:hover{background:rgba(255,255,255,.05)}
+
+
+  /* type unification onto Inter */
+  .hero h1,.wordmark,.sec-head h2,.card .name,.rare-pos,.rare-name,.rare-score .s,.wall-card .wname,
+  .alloc-pct,.claim-num,.alloc-head h3,.wp-card h3,.wp-doc h3,.mint-step h3,.checker-card h3,
+  .rank-card h3,.master h3,.creator-body h3,.step h3,.mint-band h3,.modal-body h3,.stat .num{
+    font-family:"Inter","Zen Kaku Gothic New",sans-serif;font-weight:500;letter-spacing:-.02em;
+  }
+  .hero h1{font-size:clamp(2.6rem,5.4vw,4.5rem);line-height:1.04;letter-spacing:-.045em;margin:0 0 22px;max-width:12em;text-wrap:balance}
+  .claim-num,.alloc-pct,.rare-score .s,.rare-pos{letter-spacing:-.03em}
+  .hero .kanji-big{font-family:"Inter","Zen Kaku Gothic New",sans-serif}
+
+  /* responsive */
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-top:48px}
+    .hero .kanji-big{grid-column:1;grid-row:1;margin-bottom:18px}
+    .hero h1{grid-column:1;grid-row:2}
+    .hero .tagline{grid-column:1;grid-row:3}
+    .hero .hero-ctas{grid-column:1;grid-row:4;margin-bottom:32px}
+    .hero .stats{grid-column:1;grid-row:5}
+    .hero .hero-art{grid-column:1;grid-row:6;margin-top:32px}
+    .hero .hero-art img{height:clamp(240px,58vw,380px)}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .hero .stats{grid-template-columns:1fr 1fr;row-gap:26px;column-gap:20px}
+    .stat .num{font-size:clamp(1.05rem,4.6vw,1.3rem);letter-spacing:-.035em;white-space:nowrap}
+    .stat .lbl{font-size:.8rem;margin-top:4px}
+    .nav-in{gap:4px}
+    .wordmark{gap:6px}
+    .lang-switch button{padding:6px 7px}
+    .stat{padding:0 12px 0 0}
+    .hero .hero-ctas .btn{width:100%;justify-content:center}
+  }
+  @media (max-width:560px){.ranks{grid-template-columns:1fr}}
+
+  /* allocation bar: gold ramp (overrides the old segment colours) */
+  .alloc{background:rgba(255,255,255,.06)}
+  .seg-holders{background:var(--gold-bright)}
+  .seg-staking{background:#b8924a}
+  .seg-liquidity{background:#8d6f33}
+  .seg-team{background:#5f4b22}
+  .seg-treasury{background:rgba(255,255,255,.28)}
+
+  /* ---------- gallery stats strip ---------- */
+  .gal-stats{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    margin:26px auto 0;max-width:680px;
+  }
+  .gal-stat{background:var(--surface);padding:14px 10px;text-align:center}
+  .gal-stat .n{font-family:"Inter",sans-serif;font-weight:500;font-size:1.35rem;line-height:1.1;display:block;letter-spacing:-.02em}
+  .gal-stat .l{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);margin-top:3px;font-weight:700;display:block}
+
+  /* ---------- founder & creator strip (top) ---------- */
+  .creator-strip{
+    margin:20px auto 0;max-width:680px;display:flex;gap:18px;align-items:center;
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .creator-strip-photo{
+    flex:0 0 auto;width:96px;height:96px;border-radius:12px;object-fit:contain;
+    border:1px solid var(--line);background:#0b0b0d;display:block;
+  }
+  .creator-strip-role{font-weight:900;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright)}
+  .creator-strip-name{font-family:"Inter",sans-serif;font-weight:500;font-size:1.5rem;letter-spacing:-.02em;line-height:1.2;margin-top:2px}
+  .creator-strip-bio{margin:6px 0 0;color:var(--ink-2);font-size:.92rem;line-height:1.5}
+
+  /* ---------- slim sticky filter bar ---------- */
+  .bar-row{
+    position:sticky;top:58px;z-index:30;
+    display:flex;gap:10px;align-items:stretch;
+    margin:24px 0 0;padding:8px 0;
+    background:var(--bg);
+  }
+  .bar-search{
+    flex:1 1 auto;display:flex;align-items:center;gap:10px;min-width:0;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:0 14px;
+  }
+  .bar-search svg{width:18px;height:18px;flex:0 0 auto;color:var(--ink-2)}
+  .bar-search input{
+    flex:1 1 auto;min-width:0;font:inherit;font-weight:700;color:var(--ink);
+    background:transparent;border:0;outline:0;padding:8px 0;min-height:2.75rem;
+  }
+  .bar-search input::placeholder{color:var(--ink-2);font-weight:500}
+  .bar-btn{
+    font:inherit;font-weight:900;font-size:.9rem;cursor:pointer;white-space:nowrap;
+    border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);
+    padding:0 16px;min-height:2.75rem;display:inline-flex;align-items:center;gap:8px;justify-content:center;
+  }
+  .bar-btn:hover{background:var(--chip)}
+  .bar-btn[aria-expanded="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .bar-btn .caret{font-size:.7rem;color:var(--ink-2)}
+  .bar-btn[aria-expanded="true"] .caret{color:var(--bg)}
+  .filter-count{
+    min-width:22px;height:22px;border-radius:99px;background:var(--gold);color:#191407;
+    font-size:.75rem;font-weight:900;display:inline-flex;align-items:center;justify-content:center;padding:0 6px;
+  }
+  .filter-count[hidden]{display:none}
+  .bar-dice{font-size:1.15rem;padding:0 14px}
+
+  /* ---------- collapsible filter panel ---------- */
+  .filter-panel{
+    border:1px solid var(--line);border-radius:12px;background:var(--surface);
+    padding:18px 20px;margin-top:12px;
+  }
+  .filter-panel .fp-group{margin-bottom:16px}
+  .filter-panel .fp-group:last-child{margin-bottom:0}
+  .fp-label{font-weight:900;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);display:block;margin-bottom:8px}
+  .fp-row{display:flex;gap:10px;flex-wrap:wrap}
+  .fp-row select{
+    flex:1 1 200px;font:inherit;font-weight:700;padding:11px 12px;min-height:2.75rem;
+    border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%;
+  }
+  .fp-note{margin:14px 0 0;color:var(--ink-2);font-size:.9rem}
+  .fp-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .fp-reset{
+    font:inherit;font-weight:900;cursor:pointer;border:1px solid var(--line);border-radius:8px;
+    background:transparent;color:var(--ink);padding:10px 18px;min-height:2.75rem;
+  }
+  .fp-reset:hover{background:var(--chip)}
+
+  /* ---------- modal download button ---------- */
+  .modal-download{
+    display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    margin-top:14px;font:inherit;font-weight:900;cursor:pointer;text-align:center;
+    background:var(--gold);color:#191407;border:0;border-radius:8px;padding:12px 20px;min-height:2.75rem;width:100%;
+  }
+  .modal-download:hover{background:var(--gold-bright)}
+
+  @media (max-width:640px){
+    .bar-row{top:54px;gap:8px}
+    .bar-btn{padding:0 12px}
+    .creator-strip{padding:14px 16px;gap:14px}
+    .creator-strip-photo{width:72px;height:72px;border-radius:10px}
+    .creator-strip-name{font-size:1.25rem}
+    .creator-strip-bio{font-size:.86rem}
+    .gal-stats{margin-top:20px}
+    .gal-stat{padding:10px 6px}
+    .gal-stat .n{font-size:1.05rem}
+    .gal-stat .l{font-size:.62rem;letter-spacing:.06em}
+    .filter-panel{padding:16px}
+  }
+
+</style>
+</head>
+<body>
+
+<nav class="site">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="index.html"><span class="kanji" aria-hidden="true">剣術</span> KENJUTSU</a>
+    <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="lang_aria">
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false">日本語</button>
+    </div>
+    <a href="https://opensea.io/collection/kenjutsu" target="_blank" rel="noopener" class="nav-cta">OpenSea</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="block" id="gallery-full" style="padding-top:56px">
+    <div class="sec-head">
+      <h2><span data-i18n="gal_h2">The Full Gallery</span> <span class="jp" data-i18n="gal_h2_jp">全ギャラリー</span></h2>
+      <p data-i18n="gal_p">Every retainer the forge produced — all 7,777, with their true ranks, rarity scores and traits. Tap any retainer for its full trait sheet.</p>
+    </div>
+
+    <div class="gal-stats">
+      <div class="gal-stat"><span class="n">7,777</span><span class="l" data-i18n="stat_retainers">Retainers</span></div>
+      <div class="gal-stat"><span class="n">4</span><span class="l" data-i18n="stat_ranks">Ranks</span></div>
+      <div class="gal-stat"><span class="n">10</span><span class="l" data-i18n="stat_traits">Trait slots</span></div>
+      <div class="gal-stat"><span class="n">Base</span><span class="l" data-i18n="stat_chain">Chain</span></div>
+    </div>
+
+    <div class="creator-strip">
+      <img class="creator-strip-photo" src="assets/creator.jpg" alt="Xannrz, Founder &amp; Creator of Kenjutsu" width="1600" height="1600" />
+      <div class="creator-strip-body">
+        <div class="creator-strip-role" data-i18n="creator_role">Founder &amp; Creator</div>
+        <div class="creator-strip-name">Xannrz</div>
+        <p class="creator-strip-bio" data-i18n="creator_bio">Creator of Kenjutsu — drew all 7,777 retainers, designed the artwork and the traits, and leads the project on Base.</p>
+      </div>
+    </div>
+
+    <form class="bar-row" id="searchForm">
+      <div class="bar-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="M21 21l-4.3-4.3" /></svg>
+        <input id="searchInput" type="number" min="1" max="7777" step="1" inputmode="numeric" placeholder="Search number…" data-i18n-ph="search_ph" aria-label="Search by retainer number" data-i18n-aria="search_aria" />
+      </div>
+      <button class="bar-btn" type="button" id="filterBtn" aria-expanded="false" aria-controls="filterPanel"><span data-i18n="filter_btn">Filter</span> <span class="filter-count" id="filterCount" hidden>0</span> <span class="caret" aria-hidden="true">▾</span></button>
+      <button class="bar-btn bar-dice" type="button" id="randomBtn" aria-label="Random retainer" data-i18n-aria="random_aria">🎲</button>
+    </form>
+
+    <div class="filter-panel" id="filterPanel" hidden>
+      <div class="fp-group">
+        <span class="fp-label" data-i18n="fp_rank">Rank</span>
+        <div class="filters" role="group" aria-label="Filter gallery by rank" data-i18n-aria="filters_aria" id="rankFilters" style="margin:0">
+          <button type="button" data-rank="all" aria-pressed="true" data-i18n="filter_all">All ranks</button>
+          <button type="button" data-rank="Kaiden" aria-pressed="false">Kaiden</button>
+          <button type="button" data-rank="Okuden" aria-pressed="false">Okuden</button>
+          <button type="button" data-rank="Chuden" aria-pressed="false">Chuden</button>
+          <button type="button" data-rank="Shoden" aria-pressed="false">Shoden</button>
+        </div>
+      </div>
+      <div class="fp-group">
+        <span class="fp-label" data-i18n="fp_gender">Gender</span>
+        <div class="filters" role="group" aria-label="Filter gallery by gender" data-i18n-aria="gender_aria" id="genderFilters" style="margin:0">
+          <button type="button" data-gender="all" aria-pressed="true" data-i18n="gender_all">All retainers</button>
+          <button type="button" data-gender="Male" aria-pressed="false" data-i18n="gender_male">Men</button>
+          <button type="button" data-gender="Female" aria-pressed="false" data-i18n="gender_female">Women</button>
+        </div>
+      </div>
+      <div class="fp-group">
+        <span class="fp-label" data-i18n="fp_weapon">Weapon</span>
+        <div class="fp-row"><select id="weaponSelect" aria-label="Weapon" data-i18n-aria="fp_weapon"></select></div>
+      </div>
+      <div class="fp-group">
+        <span class="fp-label" data-i18n="fp_headgear">Headgear</span>
+        <div class="fp-row"><select id="headgearSelect" aria-label="Headgear" data-i18n-aria="fp_headgear"></select></div>
+      </div>
+      <div class="fp-group">
+        <span class="fp-label" data-i18n="fp_expression">Expression</span>
+        <div class="fp-row"><select id="expressionSelect" aria-label="Expression" data-i18n-aria="fp_expression"></select></div>
+      </div>
+      <div class="fp-group">
+        <span class="fp-label" data-i18n="sort_label">Sort by</span>
+        <div class="fp-row">
+          <select id="sortSelect">
+            <option value="rarest" data-i18n="sort_rarest">Rarest first</option>
+            <option value="number" data-i18n="sort_number">By number</option>
+          </select>
+        </div>
+      </div>
+      <p class="fp-note" id="resultNote" aria-live="polite"></p>
+      <div class="fp-actions">
+        <button class="fp-reset" type="button" id="clearSearch" data-i18n="search_clear">Reset filters</button>
+      </div>
+    </div>
+    <div class="grid" id="galleryGrid" style="margin-top:16px"></div>
+    <div style="text-align:center;margin-top:28px">
+      <button class="btn primary" type="button" id="loadMore" data-i18n="load_more">Load more</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap foot-in">
+    <a class="wordmark" href="index.html" style="text-decoration:none"><span class="kanji">剣術</span> KENJUTSU</a>
+    <div class="links">
+      <a href="https://opensea.io/collection/kenjutsu" target="_blank" rel="noopener">OpenSea</a>
+      <a href="https://x.com/Kenjutsu7777" target="_blank" rel="noopener">X</a>
+      <a href="https://t.me/kenjutsuoffical" target="_blank" rel="noopener">Telegram</a>
+    </div>
+    <small data-i18n="foot_small">7,777 retainers · Base · Forged one by one.</small>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="modalName">
+  <div class="modal-in">
+    <img id="modalImg" src="assets/gallery/00699.webp" alt="Selected Kenjutsu retainer" width="512" height="512" />
+    <div class="modal-body">
+      <h3><span id="modalName"></span> <span class="rank-badge" id="modalRank"></span></h3>
+      <p class="score" id="modalScore"></p>
+      <table id="modalTraits"></table>
+      <a class="modal-download" id="modalDownload" href="assets/gallery/00699.webp" download="kenjutsu-00699.webp" data-i18n="download_btn">Download image</a>
+      <button class="modal-close" id="modalClose" type="button" data-i18n="modal_close">Close</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  var LANG = 'en';
+  var PAGE_SIZE = 60;
+  var DATA = [];
+  var BY_ID = {};
+  var state = { rank: 'all', gender: 'all', weapon: 'all', headgear: 'all', expression: 'all', q: '', sort: 'rarest', shown: 0 };
+
+  var I18N = {
+    en: {
+      nav_collection: "Collection", nav_gallery: "Gallery", nav_ranks: "Ranks", nav_traits: "Traits",
+      nav_roadmap: "Roadmap", nav_mint: "Mint", nav_wp: "Whitepaper",
+      lang_aria: "Language", filters_aria: "Filter gallery by rank", gender_aria: "Filter gallery by gender",
+      gal_h2: "The Full Gallery", gal_h2_jp: "全ギャラリー",
+      gal_p: "Every retainer the forge produced — all 7,777, with their true ranks, rarity scores and traits. Tap any retainer for its full trait sheet.",
+      filter_all: "All ranks", gender_all: "All retainers", gender_male: "Men", gender_female: "Women",
+      search_label: "Find a retainer by number", search_ph: "Search number…",
+      search_btn: "Find retainer", search_clear: "Reset filters",
+      sort_label: "Sort by", sort_rarest: "Rarest first", sort_number: "By number",
+      load_more: "Load more", load_all: "All retainers shown",
+      showing: "Showing {shown} of {total} retainers",
+      no_results: "No retainers match those filters.",
+      load_error: "The gallery data could not be loaded. Please reload the page.",
+      not_found: "Retainer #{n} is not in the collection.",
+      invalid_num: "Enter a whole number between 1 and 7,777.",
+      foot_small: "7,777 retainers · Base · Forged one by one.",
+      modal_close: "Close", score_label: "Rarity score", modal_verified: "forged and verified",
+      rank_label: "Rank", card_aria: "View full traits of Kenjutsu #{n}",
+      search_aria: "Search by retainer number", filter_btn: "Filter", random_aria: "Random retainer",
+      fp_rank: "Rank", fp_gender: "Gender", fp_weapon: "Weapon", fp_headgear: "Headgear", fp_expression: "Expression",
+      filter_all_opt: "All",
+      stat_retainers: "Retainers", stat_ranks: "Ranks", stat_traits: "Trait slots", stat_chain: "Chain",
+      creator_role: "Founder & Creator",
+      creator_bio: "Creator of Kenjutsu — drew all 7,777 retainers, designed the artwork and the traits, and leads the project on Base.",
+      download_btn: "Download image"
+    },
+    ja: {
+      nav_collection: "コレクション", nav_gallery: "ギャラリー", nav_ranks: "階級", nav_traits: "特徴",
+      nav_roadmap: "ロードマップ", nav_mint: "ミント", nav_wp: "ホワイトペーパー",
+      lang_aria: "言語", filters_aria: "階級でギャラリーを絞り込む", gender_aria: "性別でギャラリーを絞り込む",
+      gal_h2: "全ギャラリー", gal_h2_jp: "The Full Gallery",
+      gal_p: "鍛冶場が生み出したすべての家臣——7,777体すべて、その真の階級・レアリティスコア・特徴とともに。家臣をタップすると、全特徴シートが表示されます。",
+      filter_all: "すべての階級", gender_all: "すべての家臣", gender_male: "男性", gender_female: "女性",
+      search_label: "番号で家臣を探す", search_ph: "番号で検索…",
+      search_btn: "家臣を探す", search_clear: "フィルターをリセット",
+      sort_label: "並び替え", sort_rarest: "レア順", sort_number: "番号順",
+      load_more: "もっと見る", load_all: "すべての家臣を表示しました",
+      showing: "{total}体中{shown}体を表示",
+      no_results: "条件に合う家臣が見つかりませんでした。",
+      load_error: "ギャラリーのデータを読み込めませんでした。ページを再読み込みしてください。",
+      not_found: "家臣 #{n} はコレクションに存在しません。",
+      invalid_num: "1から7,777の整数を入力してください。",
+      foot_small: "7,777体の家臣 · Base · 一点ずつ鍛造。",
+      modal_close: "閉じる", score_label: "レアリティスコア", modal_verified: "鍛造・検証済み",
+      rank_label: "順位", card_aria: "Kenjutsu #{n} の全特徴を見る",
+      search_aria: "番号で家臣を検索", filter_btn: "フィルター", random_aria: "ランダムな家臣",
+      fp_rank: "階級", fp_gender: "性別", fp_weapon: "武器", fp_headgear: "頭装備", fp_expression: "表情",
+      filter_all_opt: "すべて",
+      stat_retainers: "家臣", stat_ranks: "階級", stat_traits: "特徴スロット", stat_chain: "チェーン",
+      creator_role: "創設者＆クリエイター",
+      creator_bio: "Kenjutsuの生みの親——7,777体すべての家臣を描き、アートワークと特徴を設計し、Base上でプロジェクトを率いる。",
+      download_btn: "画像をダウンロード"
+    }
+  };
+
+  var GROUP_JA = {
+    "Gender": "性別", "Background": "背景", "Headgear": "頭装備", "Kimono": "着物",
+    "Crest": "家紋", "Weapon": "武器", "Expression": "表情", "Face Accessory": "顔の装飾",
+    "Neckwear": "首元装飾", "Facial Hair": "髭", "Under-Robe": "下衣"
+  };
+
+  var TRAIT_JA = {
+    "Female": "女性", "Male": "男性",
+    "Charcoal": "チャコール", "Coral": "コーラル", "Cream": "クリーム", "Grey": "グレー",
+    "Lavender": "ラベンダー", "Mint": "ミント", "Peach": "ピーチ", "Pink": "ピンク",
+    "Red": "赤", "Sky Blue": "スカイブルー", "Teal": "ティール", "Yellow": "イエロー",
+    "Bandana": "バンダナ", "Black Kabuto": "黒兜", "Blue Kabuto": "青兜", "Eboshi": "烏帽子",
+    "Gold Kabuto": "金兜", "Hachimaki": "鉢巻", "Horned Kabuto": "角兜", "Silver Kabuto": "銀兜",
+    "Straw Kasa": "菅笠", "White Kabuto": "白兜", "None": "なし",
+    "Black": "黒", "Green": "緑", "Indigo": "藍", "Navy": "紺", "Orange": "オレンジ",
+    "Purple": "紫", "White": "白",
+    "Crane": "鶴", "Dragon": "龍", "Koi": "鯉", "Lightning": "稲妻", "Moon": "月",
+    "Sakura": "桜", "Tiger": "虎", "Wave": "波",
+    "Katana": "刀", "Wakizashi": "脇差", "Dual Katana": "二刀流", "Gold Katana": "金の刀",
+    "Calm": "穏やか", "Determined": "決然", "Angry": "怒り", "Laughing": "笑い",
+    "Wink": "ウインク", "Surprised": "驚き",
+    "Round Glasses": "丸眼鏡", "Eyepatch": "眼帯", "Monocle": "モノクル",
+    "White Scarf": "白スカーフ", "Red Scarf": "赤スカーフ", "Black Scarf": "黒スカーフ",
+    "Gold Chain": "金のチェーン", "Beads": "数珠",
+    "Full Beard": "フル髭", "Goatee": "山羊髭", "Mustache": "口髭", "Gold": "金"
+  };
+
+  function T(k) {
+    var d = I18N[LANG] || I18N.en;
+    return d[k] != null ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k);
+  }
+  function TV(v) {
+    if (LANG !== 'ja') return v;
+    if (TRAIT_JA[v]) return TRAIT_JA[v];
+    if (/ Crest$/.test(v)) {
+      var b = v.replace(/ Crest$/, '');
+      if (TRAIT_JA[b]) return TRAIT_JA[b] + 'の家紋';
+    }
+    return v;
+  }
+  function TL(label) {
+    return (LANG === 'ja' && GROUP_JA[label]) ? GROUP_JA[label] : label;
+  }
+
+  var TRAIT_ORDER = ["Gender", "Background", "Headgear", "Kimono", "Face Accessory", "Neckwear", "Weapon", "Crest", "Expression", "Facial Hair", "Under-Robe"];
+
+  function pad5(n) { return ('00000' + n).slice(-5); }
+  function imgFor(id) { return 'assets/gallery/' + pad5(id) + '.webp'; }
+
+  function chipsFor(r) {
+    var t = r.traits;
+    var head = t['Headgear'] === 'None' ? 'No Headgear' : t['Headgear'];
+    return [head, t['Weapon'], t['Crest'] + ' Crest'];
+  }
+  function altFor(r) {
+    return 'Kenjutsu #' + r.id + ' — ' + chipsFor(r).join(', ');
+  }
+
+  var grid = document.getElementById('galleryGrid');
+  var note = document.getElementById('resultNote');
+  var loadMoreBtn = document.getElementById('loadMore');
+  var dialog = document.getElementById('detail');
+
+  function filtered() {
+    var list = DATA;
+    if (state.rank !== 'all') list = list.filter(function (r) { return r.tier === state.rank; });
+    if (state.gender !== 'all') list = list.filter(function (r) { return r.gender === state.gender; });
+    if (state.weapon !== 'all') list = list.filter(function (r) { return r.traits['Weapon'] === state.weapon; });
+    if (state.headgear !== 'all') list = list.filter(function (r) { return r.traits['Headgear'] === state.headgear; });
+    if (state.expression !== 'all') list = list.filter(function (r) { return r.traits['Expression'] === state.expression; });
+    if (state.q) list = list.filter(function (r) { return r.id === state.q; });
+    if (state.sort === 'rarest') {
+      list = list.slice().sort(function (a, b) { return (b.score - a.score) || (a.id - b.id); });
+    } else {
+      list = list.slice().sort(function (a, b) { return a.id - b.id; });
+    }
+    return list;
+  }
+
+  function cardFor(r) {
+    var card = document.createElement('button');
+    card.type = 'button';
+    card.className = 'card';
+    card.setAttribute('aria-label', T('card_aria').replace('{n}', r.id));
+    var chips = chipsFor(r).map(function (c) { return '<span class="trait-chip">' + TV(c) + '</span>'; }).join('');
+    card.innerHTML =
+      '<span class="ph"><img src="' + imgFor(r.id) + '" alt="' + altFor(r) + '" loading="lazy" width="160" height="160" /></span>' +
+      '<span class="body" style="display:block">' +
+        '<span class="name">Kenjutsu #' + r.id + ' <span class="rank-badge rank-' + r.tier + '">' + r.tier + '</span></span>' +
+        '<span class="score" style="display:block">' + T('score_label') + ' <b>' + r.score + '</b> · ' + T('rank_label') + ' #' + r.rank + '</span>' +
+        '<span class="traits">' + chips + '</span>' +
+      '</span>';
+    card.addEventListener('click', function () { openDetail(r); });
+    return card;
+  }
+
+  function render(reset) {
+    if (reset) { grid.innerHTML = ''; state.shown = 0; }
+    var list = filtered();
+    var next = list.slice(state.shown, state.shown + PAGE_SIZE);
+    next.forEach(function (r) { grid.appendChild(cardFor(r)); });
+    state.shown += next.length;
+    if (list.length === 0) {
+      note.textContent = T('no_results');
+    } else {
+      note.textContent = T('showing').replace('{shown}', state.shown).replace('{total}', list.length);
+    }
+    loadMoreBtn.style.display = state.shown >= list.length ? 'none' : '';
+    loadMoreBtn.textContent = state.shown >= list.length ? T('load_all') : T('load_more');
+    updateFilterCount();
+  }
+
+  function openDetail(r) {
+    var img = document.getElementById('modalImg');
+    /* Hide the image until the NEW one has loaded: on a slow connection the
+       previous retainer would otherwise stay visible under the new traits. */
+    img.style.visibility = 'hidden';
+    img.onload = function () { img.style.visibility = 'visible'; };
+    img.onerror = function () { img.style.visibility = 'visible'; };
+    img.src = imgFor(r.id);
+    if (img.complete && img.naturalWidth > 0) img.style.visibility = 'visible';
+    document.getElementById('modalImg').alt = altFor(r);
+    document.getElementById('modalName').textContent = 'Kenjutsu #' + r.id;
+    var badge = document.getElementById('modalRank');
+    badge.textContent = r.tier;
+    badge.className = 'rank-badge rank-' + r.tier;
+    document.getElementById('modalScore').textContent =
+      T('score_label') + ' ' + r.score + ' · ' + T('rank_label') + ' #' + r.rank + ' · ' + T('modal_verified');
+    var dl = document.getElementById('modalDownload');
+    dl.href = imgFor(r.id);
+    dl.setAttribute('download', 'kenjutsu-' + pad5(r.id) + '.webp');
+    var rows = TRAIT_ORDER.map(function (label) {
+      return '<tr><td>' + TL(label) + '</td><td>' + TV(r.traits[label]) + '</td></tr>';
+    }).join('');
+    document.getElementById('modalTraits').innerHTML = rows;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    /* A closed dialog keeps its scroll position: always reopen at the top
+       so the image banner is fully visible instead of cut off. */
+    dialog.scrollTop = 0;
+  }
+  document.getElementById('modalClose').addEventListener('click', function () { dialog.close(); });
+  dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+
+  document.getElementById('rankFilters').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-rank]');
+    if (!btn) return;
+    document.querySelectorAll('#rankFilters button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+    state.rank = btn.getAttribute('data-rank');
+    render(true);
+  });
+  document.getElementById('genderFilters').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-gender]');
+    if (!btn) return;
+    document.querySelectorAll('#genderFilters button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    btn.setAttribute('aria-pressed', 'true');
+    state.gender = btn.getAttribute('data-gender');
+    render(true);
+  });
+  document.getElementById('sortSelect').addEventListener('change', function (e) {
+    state.sort = e.target.value;
+    render(true);
+  });
+
+  var TRAIT_SELECTS = [
+    { id: 'weaponSelect', key: 'weapon', trait: 'Weapon' },
+    { id: 'headgearSelect', key: 'headgear', trait: 'Headgear' },
+    { id: 'expressionSelect', key: 'expression', trait: 'Expression' }
+  ];
+  function populateSelects() {
+    TRAIT_SELECTS.forEach(function (cfg) {
+      var sel = document.getElementById(cfg.id);
+      if (!sel) return;
+      var cur = sel.value || state[cfg.key];
+      var values = [];
+      DATA.forEach(function (r) {
+        var v = r.traits[cfg.trait];
+        if (v && values.indexOf(v) < 0) values.push(v);
+      });
+      values.sort();
+      sel.innerHTML = '';
+      var all = document.createElement('option');
+      all.value = 'all';
+      all.textContent = T('filter_all_opt');
+      sel.appendChild(all);
+      values.forEach(function (v) {
+        var opt = document.createElement('option');
+        opt.value = v;
+        opt.textContent = TV(v);
+        sel.appendChild(opt);
+      });
+      if (values.indexOf(cur) >= 0) { sel.value = cur; state[cfg.key] = cur; }
+      else { sel.value = 'all'; state[cfg.key] = 'all'; }
+    });
+  }
+  function updateFilterCount() {
+    var n = 0;
+    if (state.rank !== 'all') n++;
+    if (state.gender !== 'all') n++;
+    if (state.weapon !== 'all') n++;
+    if (state.headgear !== 'all') n++;
+    if (state.expression !== 'all') n++;
+    if (state.q) n++;
+    var badge = document.getElementById('filterCount');
+    if (!badge) return;
+    badge.textContent = String(n);
+    badge.hidden = n === 0;
+  }
+  function syncFilterUI() {
+    document.querySelectorAll('#rankFilters button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-rank') === state.rank ? 'true' : 'false');
+    });
+    document.querySelectorAll('#genderFilters button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-gender') === state.gender ? 'true' : 'false');
+    });
+    document.getElementById('weaponSelect').value = state.weapon;
+    document.getElementById('headgearSelect').value = state.headgear;
+    document.getElementById('expressionSelect').value = state.expression;
+    document.getElementById('sortSelect').value = state.sort;
+    updateFilterCount();
+  }
+  TRAIT_SELECTS.forEach(function (cfg) {
+    document.getElementById(cfg.id).addEventListener('change', function (e) {
+      state[cfg.key] = e.target.value;
+      updateFilterCount();
+      render(true);
+    });
+  });
+  document.getElementById('filterBtn').addEventListener('click', function () {
+    var panel = document.getElementById('filterPanel');
+    var open = panel.hidden;
+    panel.hidden = !open;
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.getElementById('randomBtn').addEventListener('click', function () {
+    if (!DATA.length) return;
+    var r = DATA[Math.floor(Math.random() * DATA.length)];
+    openDetail(r);
+  });
+  loadMoreBtn.addEventListener('click', function () { render(false); });
+
+  document.getElementById('searchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var raw = document.getElementById('searchInput').value.trim();
+    var n = Number(raw);
+    if (!raw || !isFinite(n) || Math.floor(n) !== n || n < 1 || n > 7777) {
+      note.textContent = T('invalid_num');
+      return;
+    }
+    state.q = n;
+    render(true);
+    var found = BY_ID[n];
+    if (found) openDetail(found);
+    else note.textContent = T('not_found').replace('{n}', n);
+  });
+  document.getElementById('clearSearch').addEventListener('click', function () {
+    document.getElementById('searchInput').value = '';
+    state.q = '';
+    state.rank = 'all';
+    state.gender = 'all';
+    state.weapon = 'all';
+    state.headgear = 'all';
+    state.expression = 'all';
+    state.sort = 'rarest';
+    syncFilterUI();
+    render(true);
+  });
+
+  function applyLang(lang) {
+    LANG = (lang === 'ja') ? 'ja' : 'en';
+    document.documentElement.lang = LANG;
+    document.title = LANG === 'ja' ? 'Kenjutsu — 全ギャラリー' : 'Kenjutsu — Full Gallery | All 7,777 Retainers';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = T(el.getAttribute('data-i18n'));
+      if (v != null) el.innerHTML = v;
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', T(el.getAttribute('data-i18n-aria')));
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(function (el) {
+      el.setAttribute('placeholder', T(el.getAttribute('data-i18n-ph')));
+    });
+    document.querySelectorAll('.lang-switch button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === LANG ? 'true' : 'false');
+    });
+    if (DATA.length) { populateSelects(); syncFilterUI(); render(true); }
+  }
+  document.querySelectorAll('.lang-switch button').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+  });
+
+  // Initial state from URL: ?rank=Kaiden&gender=Female&q=699&sort=number
+  (function initFromURL() {
+    var p = new URLSearchParams(window.location.search);
+    var rank = p.get('rank'), gender = p.get('gender'), q = p.get('q'), sort = p.get('sort');
+    var weapon = p.get('weapon'), headgear = p.get('headgear'), expression = p.get('expression');
+    if (rank && ['all', 'Kaiden', 'Okuden', 'Chuden', 'Shoden'].indexOf(rank) >= 0) state.rank = rank;
+    if (gender && ['all', 'Male', 'Female'].indexOf(gender) >= 0) state.gender = gender;
+    if (weapon) state.weapon = weapon;
+    if (headgear) state.headgear = headgear;
+    if (expression) state.expression = expression;
+    if (sort && ['rarest', 'number'].indexOf(sort) >= 0) state.sort = sort;
+    if (q) {
+      var n = Number(q);
+      if (isFinite(n) && Math.floor(n) === n && n >= 1 && n <= 7777) {
+        state.q = n;
+        document.getElementById('searchInput').value = String(n);
+      }
+    }
+    document.querySelectorAll('#rankFilters button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-rank') === state.rank ? 'true' : 'false');
+    });
+    document.querySelectorAll('#genderFilters button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-gender') === state.gender ? 'true' : 'false');
+    });
+    document.getElementById('sortSelect').value = state.sort;
+  })();
+
+  fetch('gallery-data.json')
+    .then(function (res) {
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    })
+    .then(function (rows) {
+      DATA = rows;
+      rows.forEach(function (r) { BY_ID[r.id] = r; });
+      populateSelects();
+      syncFilterUI();
+      render(true);
+      if (state.q && BY_ID[state.q]) openDetail(BY_ID[state.q]);
+    })
+    .catch(function () {
+      note.textContent = T('load_error');
+      loadMoreBtn.style.display = 'none';
+    });
+</script>
+</body>
+</html>
